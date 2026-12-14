@@ -1,0 +1,33 @@
+---
+title: "Resurse"
+intro: "Linkuri și documente utile de la Living Lab și din proiectul OneSTOP."
+sections:
+  - title: "Proiectul OneSTOP"
+    items:
+      - title: "Site-ul OneSTOP"
+        description: "Știri, rezultate și rapoarte ale proiectului (în engleză)."
+        link: "https://onestop-project.eu"
+        file: ""
+      - title: "Living Lab-urile OneSTOP"
+        description: "Toate cele cinci Living Lab-uri pe o hartă."
+        link: "https://onestop-project.eu/living-labs"
+        file: ""
+      - title: "Buletine informative OneSTOP"
+        description: "Citiți buletinele informative ale proiectului."
+        link: "https://onestop-project.eu/newsletters"
+        file: ""
+      - title: "Materiale ale proiectului"
+        description: "Broșuri, afișe și alte materiale OneSTOP."
+        link: "https://onestop-project.eu/project-materials"
+        file: ""
+  - title: "Raportați specii invazive"
+    items:
+      - title: "Aplicația PlantAlert"
+        description: "Ajutați la identificarea plantelor invazive cu telefonul."
+        link: "https://onestop-project.eu/news/spot-scan-survey-help-identify-invasive-plants-future"
+        file: ""
+      - title: "iNaturalist"
+        description: "Înregistrați și identificați plantele și animalele pe care le vedeți."
+        link: "https://www.inaturalist.org"
+        file: ""
+---

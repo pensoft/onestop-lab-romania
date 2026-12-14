@@ -1,0 +1,33 @@
+---
+title: "Resources"
+intro: "Useful links and documents from the Living Lab and the OneSTOP project."
+sections:
+  - title: "OneSTOP project"
+    items:
+      - title: "OneSTOP website"
+        description: "News, results and deliverables from the project."
+        link: "https://onestop-project.eu"
+        file: ""
+      - title: "OneSTOP Living Labs"
+        description: "All five Living Labs on one map."
+        link: "https://onestop-project.eu/living-labs"
+        file: ""
+      - title: "OneSTOP newsletters"
+        description: "Read the project newsletters."
+        link: "https://onestop-project.eu/newsletters"
+        file: ""
+      - title: "Project materials"
+        description: "Brochures, posters and other OneSTOP materials."
+        link: "https://onestop-project.eu/project-materials"
+        file: ""
+  - title: "Record invasive species"
+    items:
+      - title: "PlantAlert app"
+        description: "Help identify invasive plants with your phone."
+        link: "https://onestop-project.eu/news/spot-scan-survey-help-identify-invasive-plants-future"
+        file: ""
+      - title: "iNaturalist"
+        description: "Record and identify the plants and animals you see."
+        link: "https://www.inaturalist.org"
+        file: ""
+---

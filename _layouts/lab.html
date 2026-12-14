@@ -1,0 +1,101 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: site.languages.first.code -%}
+{%- assign t = site.data.text[lang] -%}
+{%- assign lab = site.data.lab -%}
+{%- assign posts = site.posts | where: "lang", lang -%}
+{%- assign news = site.pages | where: "ref", "news" | where: "lang", lang | first -%}
+<section class="hero" style="--hero-img: url('{{ page.hero_image | default: '/assets/img/hero-bg.jpg' | relative_url }}')">
+  <div class="container hero-inner">
+    {% if lab.logo.size > 0 %}<img class="hero-logo" src="{{ lab.logo | relative_url }}" alt="" width="120" height="120">{% endif %}
+    <div>
+      <p class="eyebrow">{{ t.eyebrow }}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle.size > 0 %}<p class="hero-sub">{{ page.subtitle }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container intro-grid">
+    <div class="prose">
+      {% if page.intro.size > 0 %}<p class="lead">{{ page.intro }}</p>{% endif %}
+      {% include rich.html html=content %}
+    </div>
+    {% if page.facts.size > 0 %}
+    <aside class="facts" aria-label="{{ t.key_facts }}">
+      <dl>
+        {% for f in page.facts %}
+        <div class="fact"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% if t.institution.size > 0 %}<p class="facts-team"><span>{{ t.lab_team }}</span>{{ t.institution }}</p>{% endif %}
+    </aside>
+    {% endif %}
+  </div>
+</section>
+
+{% if page.highlights.size > 0 %}
+<section class="section section-tint">
+  <div class="container">
+    <div class="cards">
+      {% for h in page.highlights %}
+      {% assign h_html = h.body | markdownify %}
+      <article class="card">
+        <h2>{{ h.title }}</h2>
+        <div class="prose">{% include rich.html html=h_html %}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if page.gallery.size > 0 %}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">{{ t.gallery }}</h2>
+    <div class="gallery">
+      {% for g in page.gallery %}
+      <figure>
+        <img src="{{ g.image | relative_url }}" alt="{{ g.caption | escape }}" loading="lazy">
+        {% if g.caption.size > 0 %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if posts.size > 0 %}
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">{{ t.latest_news }}</h2>
+      <a class="link-arrow" href="{{ news.url | relative_url }}">{{ t.all_news }} →</a>
+    </div>
+    {% include news-list.html posts=posts limit=3 %}
+  </div>
+</section>
+{% endif %}
+
+{%- comment -%}
+  "Get involved": the button opens an e-mail to the address set under Lab details.
+  While the site is in preview (noindex), a missing address shows a visible reminder.
+{%- endcomment -%}
+{% if page.contact_title.size > 0 or page.contact_text.size > 0 or lab.contact_email.size > 0 %}
+<section class="section contact-band" id="get-involved">
+  <div class="container contact-inner">
+    <div>
+      {% if page.contact_title.size > 0 %}<h2>{{ page.contact_title }}</h2>{% endif %}
+      {% if page.contact_text.size > 0 %}<p>{{ page.contact_text }}</p>{% endif %}
+    </div>
+    {% if lab.contact_email.size > 0 %}
+    <a class="btn" href="mailto:{{ lab.contact_email }}">{{ page.contact_button | default: lab.contact_email }}</a>
+    {% elsif site.noindex %}
+    <span class="btn btn-missing" title="Add the contact e-mail in Pages CMS → Lab details">{{ page.contact_button | default: 'E-mail' }}</span>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

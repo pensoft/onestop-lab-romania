@@ -1,0 +1,23 @@
+{%- assign lab = site.data.lab -%}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-lab">
+      {% if lab.logo.size > 0 %}<img class="footer-lab-logo" src="{{ lab.logo | relative_url }}" alt="" width="72" height="72">{% endif %}
+      <div>
+        <p class="footer-lab-name">{{ t.lab_name }}</p>
+        {% if t.institution.size > 0 %}<p>{{ t.institution }}</p>{% endif %}
+        {% if lab.contact_email.size > 0 %}<p><a href="mailto:{{ lab.contact_email }}">{{ lab.contact_email }}</a></p>{% endif %}
+      </div>
+    </div>
+    <div class="footer-onestop">
+      {% if t.footer_text.size > 0 %}<p>{{ t.footer_text }}</p>{% endif %}
+      <a class="btn btn-ghost" href="https://onestop-project.eu/living-labs">{{ t.footer_button }}</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+  <div class="container footer-funding">
+    <img src="{{ '/assets/img/eu-funded.svg' | relative_url }}" alt="{{ t.funding_alt }}" height="40">
+    <p>{{ t.funding_text }}</p>
+  </div>
+  </div>
+</footer>

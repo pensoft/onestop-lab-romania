@@ -1,0 +1,85 @@
+# Technical settings, managed by the OneSTOP team with build.py from the
+# shared Living Lab template. Not editable in Pages CMS; edits here are
+# overwritten on the next template update.
+# Texts in every language live in _data/text/<language>.yml (editable in Pages CMS).
+
+title: "Living Lab România · Romania"
+description: "A OneSTOP Living Lab for the detection and monitoring of invasive alien species in Romania."
+url: "https://pensoft.github.io"    # e.g. https://romania.onestop-project.eu once the domain is set
+baseurl: "/onestop-lab-romania"    # leave empty when a custom domain is used
+
+# true = hide the site from search engines (preview). Set to false at launch.
+noindex: true
+
+# First language = the site root, the others live under /<code>/.
+languages:
+  - code: "ro"
+    name: "Română"
+  - code: "en"
+    name: "English"
+theme: null
+markdown: "kramdown"
+kramdown:
+  input: "GFM"
+  hard_wrap: false
+permalink: "/news/:title/"
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: "ro"
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      ref: "news"
+  - scope:
+      path: "index.md"
+    values:
+      layout: "lab"
+      ref: "home"
+  - scope:
+      path: "about.md"
+    values:
+      layout: "about"
+      ref: "about"
+  - scope:
+      path: "resources.md"
+    values:
+      layout: "resources"
+      ref: "resources"
+  - scope:
+      path: "en"
+    values:
+      lang: "en"
+  - scope:
+      path: "en"
+      type: "posts"
+    values:
+      permalink: "/en/news/:title/"
+  - scope:
+      path: "en/index.md"
+    values:
+      layout: "lab"
+      ref: "home"
+  - scope:
+      path: "en/about.md"
+    values:
+      layout: "about"
+      ref: "about"
+  - scope:
+      path: "en/resources.md"
+    values:
+      layout: "resources"
+      ref: "resources"
+plugins:
+  - "jekyll-seo-tag"
+  - "jekyll-feed"
+exclude:
+  - "README.md"
+  - "HANDOVER.md"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "vendor"
+  - ".pages.yml"
